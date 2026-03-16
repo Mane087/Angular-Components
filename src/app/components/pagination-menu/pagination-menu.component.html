@@ -1,0 +1,35 @@
+<div class="w-full flex items-center justify-between gap-x-2 p-2">
+  <div class="flex flex-col">
+    <p class="text-[#1e1e1e]" [ngClass]="{ 'text-[#ccc]': totalItems() === 0 }">
+      Página: {{ page() }} / {{ totalPages() }}
+    </p>
+
+    <p class="text-[#1e1e1e]" [ngClass]="{ 'text-[#ccc]': totalItems() === 0 }">
+      Total de registros: {{ totalItems() }}
+    </p>
+  </div>
+
+  <div class="flex gap-x-2">
+    <button
+      class="border p-2 rounded-md transition-all"
+      (click)="backPage()"
+      [disabled]="!canGoBack()"
+      [ngClass]="{
+        'opacity-50 cursor-default text-[#ccc]': !canGoBack(),
+      }"
+    >
+      Anterior
+    </button>
+
+    <button
+      class="border p-2 rounded-md transition-all"
+      (click)="nextPage()"
+      [disabled]="!canGoNext()"
+      [ngClass]="{
+        'opacity-50 cursor-default text-[#ccc]': !canGoNext(),
+      }"
+    >
+      Siguiente
+    </button>
+  </div>
+</div>
